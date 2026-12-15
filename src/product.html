@@ -1,0 +1,34 @@
+<article class="shell model-page" aria-labelledby="detail-name">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <a href="../../index.html">Início</a><span aria-hidden="true">/</span>
+    <a href="../../segmentos/{{slug}}/index.html">{{line}}</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{name}}</span>
+  </nav>
+  <div class="model-layout">
+    <figure class="model-visual">
+      <div class="detail-media" id="detail-media" tabindex="0" aria-label="Imagem do modelo">
+        <img id="detail-image" src="{{image}}" alt="Apresentação original do modelo {{name}}" fetchpriority="high">
+        <p id="gallery-feedback" class="gallery-feedback" role="status" hidden></p>
+      </div>
+      <figcaption>
+        <div id="gallery-controls" class="gallery-controls" hidden>
+          <button id="gallery-previous" class="button button-outline" type="button" aria-label="Foto anterior">←</button>
+          <span id="gallery-position" aria-live="polite"></span>
+          <button id="gallery-next" class="button button-outline" type="button" aria-label="Próxima foto">→</button>
+        </div>
+        <button class="button button-outline" id="detail-zoom" type="button" aria-pressed="false" aria-controls="detail-media">Ampliar imagem</button>
+      </figcaption>
+    </figure>
+    <div class="model-copy">
+      <p class="eyebrow">{{line}} · {{type}}</p>
+      <h1 id="detail-name">{{name}}</h1>
+      <p>Gostou deste modelo? Salve nos favoritos para usar como referência no seu orçamento.</p>
+      <button class="button button-primary" id="detail-select" type="button">Salvar nos favoritos</button>
+      <a class="back-link" href="../../segmentos/{{slug}}/index.html#catalogo">Ver todos os modelos da linha</a>
+    </div>
+  </div>
+  <section class="related-models" aria-labelledby="related-title">
+    <h2 id="related-title">Mais da linha {{line}}</h2>
+    <div class="product-grid">{{related}}</div>
+  </section>
+</article>

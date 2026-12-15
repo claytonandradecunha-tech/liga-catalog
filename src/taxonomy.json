@@ -1,0 +1,22 @@
+[
+  { "id": "formandos", "name": "Formandos", "categories": {
+    "camisetas-oversized": "Camiseta oversized", "camisetas-tradicionais": "Camiseta tradicional",
+    "jaquetas-college": "Jaqueta college", "moletons": "Moletom"
+  }},
+  { "id": "esportivo", "name": "Esportivo", "categories": {
+    "basquete": "Basquete", "corrida": "Corrida", "futebol": "Futebol", "patins": "Patins",
+    "pesca": "Pesca", "tenis-de-mesa": "Tênis de mesa", "volei": "Vôlei"
+  }},
+  { "id": "interclasse", "name": "Interclasse", "categories": { "camisetas": "Camiseta" }},
+  { "id": "fitness", "name": "Fitness", "categories": { "camisas": "Camisa", "tops": "Top" }},
+  { "id": "corporativo", "name": "Corporativo", "categories": {
+    "calcas": "Calça", "camisas-polo": "Camisa polo", "camisas-sociais": "Camisa social",
+    "camisetas": "Camiseta", "uniformes-operacionais": "Uniforme operacional"
+  }},
+  { "id": "artes-marciais", "name": "Artes marciais", "categories": {
+    "camisetas": "Camiseta", "conjuntos": "Conjunto", "fight-sports": "Fight sports", "rash-guards": "Rash guard"
+  }},
+  { "id": "acessorios", "name": "Acessórios", "categories": {
+    "bandeiras": "Bandeira", "ecobags": "Ecobag", "sacochilas": "Sacochila"
+  }}
+]

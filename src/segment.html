@@ -1,0 +1,37 @@
+<section class="shell segment" aria-labelledby="segment-title">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <a href="../../index.html">Início</a><span aria-hidden="true">/</span>
+    <a href="../../index.html#segmentos">Segmentos</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{name}}</span>
+  </nav>
+  <div class="line-intro">
+    <div class="segment-heading"><p class="eyebrow">Catálogo LIGA</p><h1 id="segment-title">{{name}}</h1><p>{{segment-description}}</p></div>
+    <figure class="segment-banner">
+      {{segment-image}}
+      <figcaption class="photo-note">Imagem ilustrativa</figcaption>
+    </figure>
+  </div>
+  <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+    <div class="section-heading">
+      <h2 id="catalog-title">Modelos da linha</h2>
+    </div>
+    <div class="piece-filters" id="piece-filters" role="group" aria-label="Tipo de peça"></div>
+    <div class="catalog-controls">
+      <label class="search"><span>Buscar neste segmento</span><input id="search" type="search" placeholder="Nome ou tipo de peça"></label>
+      <p id="result-count" class="results-bar" role="status"></p>
+    </div>
+    <div class="product-grid" id="products"></div>
+    <div class="product-grid gallery-loading" id="gallery-loading" role="status" aria-label="Carregando modelos">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </div>
+    <div class="catalog-empty" id="catalog-empty" hidden>
+      <h3>Novos modelos em breve</h3>
+      <p>Estamos preparando as fotos desta linha. Enquanto isso, você pode conhecer as outras linhas do catálogo.</p>
+      <a class="button button-outline" href="../../index.html#segmentos">Explorar outras linhas</a>
+    </div>
+    <div id="empty" class="empty" hidden><p>Nenhum modelo encontrado.</p><button class="button button-outline" type="button" id="reset">Limpar filtros</button></div>
+    <button class="button button-outline more" id="more" type="button" hidden>Mostrar mais modelos</button>
+    <noscript>Ative o JavaScript do navegador para consultar os modelos.</noscript>
+  </section>
+  <a class="back-link" href="../../index.html#segmentos">Voltar aos segmentos</a>
+</section>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#000000">
+  <title>{{title}}</title>
+  <link rel="icon" href="{{root}}assets/liga-simbolo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}styles.css">
+  <script defer src="{{root}}catalog-data.js"></script>
+  <script type="module" src="{{root}}catalog.js"></script>
+</head>
+<body data-root="{{root}}" data-segment="{{segment}}" data-model="{{model}}">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{root}}index.html" aria-label="LIGA Sports Uniformes, início"><img src="{{root}}assets/liga-logo-branco-e-amarelo.svg" alt=""></a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="desktop-home" href="{{root}}index.html" {{home-current}}>Início</a>
+        <details class="nav-menu" id="nav-menu">
+          <summary><span class="desktop-label">Segmentos</span><span class="mobile-label">Menu</span></summary>
+          <div class="nav-panel">
+            <a class="mobile-label" href="{{root}}index.html">Início</a>
+            <a href="{{root}}index.html#segmentos">Todos os segmentos</a>
+            {{nav-links}}
+          </div>
+        </details>
+        <button type="button" class="nav-action" id="open-search">Pesquisa</button>
+        <button type="button" class="nav-action selection-action" id="open-selection">Favoritos <span id="selection-count" hidden>0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    {{content}}
+    <section class="quote" aria-labelledby="quote-title">
+      <div class="shell quote-inner">
+        <h2 id="quote-title">Vamos criar juntos.</h2>
+        <p id="commercial-text">Seu próximo uniforme começa aqui.</p>
+        <a id="commercial-whatsapp" class="button button-primary" href="https://wa.me/5519997616604?text=Ol%C3%A1%2C%20LIGA%21%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a class="brand" href="{{root}}index.html" aria-label="LIGA Sports Uniformes, voltar ao início"><img src="{{root}}assets/liga-logo-branco-e-amarelo.svg" alt=""></a>
+    <p id="commercial-address">Hortolândia, SP <span>·</span> Pedido mínimo de 15 peças</p>
+    <div class="footer-links">
+      <a id="commercial-email" href="mailto:contato@ligasportsuniformes.com.br">E-mail</a>
+      <a id="commercial-instagram" href="https://www.instagram.com/liga.sportsuniformes/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </footer>
+  <dialog id="search-dialog" aria-labelledby="global-search-title">
+    <form method="dialog" class="dialog-top"><button class="button button-outline" aria-label="Fechar pesquisa">Fechar</button></form>
+    <div class="selection-body">
+      <h2 id="global-search-title">Pesquisar no catálogo</h2>
+      <label class="search"><span>Segmento, peça ou modelo</span><input id="global-search" type="search" placeholder="Ex.: formandos, moletom…" autofocus></label>
+      <p id="global-search-status" class="visually-hidden" role="status"></p>
+      <ul id="global-search-results" class="search-results"></ul>
+    </div>
+  </dialog>
+  <dialog id="selection-dialog" aria-labelledby="selection-title">
+    <form method="dialog" class="dialog-top"><button class="button button-outline" aria-label="Fechar favoritos">Fechar</button></form>
+    <div class="selection-body">
+      <h2 id="selection-title">Seus favoritos</h2>
+      <p id="selection-empty">Salve os modelos de que você mais gosta para incluí-los no pedido de orçamento.</p>
+      <ul id="selection-items"></ul>
+      <a class="button button-primary" id="selection-quote" target="_blank" rel="noopener noreferrer" hidden>Pedir orçamento pelo WhatsApp</a>
+    </div>
+  </dialog>
+  <p class="visually-hidden" id="selection-status" role="status"></p>
+</body>
+</html>

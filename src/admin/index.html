@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101010">
+  <title>Painel LIGA | Administração do catálogo</title>
+  <link rel="icon" href="../assets/liga-simbolo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <div class="auth-layout" id="auth-layout">
+    <aside class="auth-brand">
+      <a href="../index.html" aria-label="Catálogo LIGA"><img src="../assets/liga-logo-branco-e-amarelo.svg" alt="LIGA Sports Uniformes"></a>
+      <div class="brand-copy">
+        <div class="brand-rule"></div>
+        <p>Administração do catálogo</p>
+        <h2>Seu catálogo começa aqui.</h2>
+      </div>
+      <a class="muted" href="../index.html">Voltar ao catálogo</a>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <p id="auth-loading" role="status">Verificando acesso…</p>
+        <section id="login" aria-labelledby="login-title" hidden>
+          <h1 id="login-title" tabindex="-1">Entrar no painel</h1>
+          <p>Use o e-mail autorizado pela LIGA.</p>
+          <form id="login-form">
+            <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+            <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="primary" type="submit">Entrar</button>
+          </form>
+          <button class="text-button" id="open-recovery" type="button">Esqueci minha senha</button>
+        </section>
+        <section id="recovery" aria-labelledby="recovery-title" hidden>
+          <h1 id="recovery-title" tabindex="-1">Recuperar senha</h1>
+          <p>Informe o e-mail que você usa para entrar no painel.</p>
+          <form id="recovery-form">
+            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <button class="primary" type="submit">Enviar link</button>
+          </form>
+          <button class="text-button" id="back-to-login" type="button">Voltar para o login</button>
+        </section>
+        <section id="password" aria-labelledby="password-title" hidden>
+          <h1 id="password-title" tabindex="-1">Definir senha</h1>
+          <p>Use pelo menos 12 caracteres.</p>
+          <form id="password-form">
+            <label>Nova senha<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+            <label>Confirme a senha<input name="confirm" type="password" autocomplete="new-password" minlength="12" required></label>
+            <button class="primary" type="submit">Salvar senha</button>
+          </form>
+          <button class="text-button" id="cancel-password" type="button">Cancelar</button>
+        </section>
+        <p class="notice" id="auth-notice" role="status" hidden></p>
+        <noscript>Ative o JavaScript para acessar o painel.</noscript>
+      </div>
+    </main>
+  </div>
+  <div class="panel-layout" id="panel" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-logo" href="../index.html"><img src="../assets/liga-logo-branco-e-amarelo.svg" alt="LIGA Sports Uniformes"></a>
+      <nav aria-label="Painel administrativo">
+        <button type="button" data-section="overview" aria-current="page"><span aria-hidden="true">⊞</span>Visão geral</button>
+        <button type="button" data-section="products"><span aria-hidden="true">▤</span>Produtos</button>
+        <button type="button" data-section="segments"><span aria-hidden="true">▦</span>Segmentos</button>
+        <button type="button" data-section="categories"><span aria-hidden="true">≡</span>Categorias</button>
+        <button type="button" data-section="banners"><span aria-hidden="true">▧</span>Banners e capas</button>
+        <button type="button" data-section="settings"><span aria-hidden="true">⚙</span>Configurações</button>
+        <a href="../index.html"><span aria-hidden="true">↗</span>Ver catálogo</a>
+      </nav>
+    </aside>
+    <div class="panel-body">
+      <header class="panel-header">
+        <button class="secondary mobile-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <p>Administração do catálogo</p>
+        <button class="secondary" id="sign-out" type="button">Sair</button>
+      </header>
+      <main class="panel-content">
+        <h1 id="panel-title" tabindex="-1">Visão geral</h1>
+        <p id="panel-description">Gerencie seu catálogo da LIGA Sports.</p>
+        <section class="panel-card" id="account-card" aria-labelledby="account-title">
+          <h2 id="account-title">Conta administrativa</h2>
+          <p id="account-email"></p>
+          <button class="secondary" id="change-password" type="button" hidden>Enviar link para alterar minha senha</button>
+        </section>
+        <p class="notice" id="panel-notice" role="status" hidden></p>
+        <section class="panel-card" id="management-card" aria-labelledby="panel-title" hidden>
+          <p class="notice" id="management-notice" role="status" hidden></p>
+          <div id="management-content"></div>
+        </section>
+        <section class="panel-card" id="products-card" aria-label="Produtos cadastrados" hidden>
+          <div class="product-toolbar">
+            <label>Buscar<input id="product-search" type="search" placeholder="Nome ou referência"></label>
+            <label>Status<select id="product-status"><option value="">Todos</option><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="hidden">Oculto</option></select></label>
+            <label>Segmento<select id="product-segment"></select></label>
+            <label>Categoria<select id="product-category"></select></label>
+            <button class="primary" id="product-new" type="button">Novo produto</button>
+          </div>
+          <p class="notice" id="product-notice" role="status" hidden></p>
+          <div class="product-table-scroll">
+            <table class="product-table">
+              <thead><tr><th scope="col">Foto</th><th scope="col">Produto</th><th scope="col">Segmento e categoria</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel-card draft-card" id="draft-card" aria-labelledby="draft-title" hidden>
+          <button class="secondary" id="product-back" type="button">Voltar aos produtos</button>
+          <h2 id="draft-title">Novo produto</h2>
+          <form id="draft-form">
+            <div class="draft-fields">
+              <label>Nome do produto<input name="title" required maxlength="120"></label>
+              <label>Código de referência<input name="reference" required maxlength="40" placeholder="Ex.: COLLEGE-001" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,39}"></label>
+              <label>Segmento<select name="segment" required></select></label>
+              <label>Categoria<select name="category" required></select></label>
+            </div>
+            <label>Descrição (opcional)<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+            <div class="draft-drop" id="photo-drop">
+              <label for="draft-files">Adicionar fotos</label>
+              <input id="draft-files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple aria-describedby="photo-help">
+              <p id="photo-help">Arraste até 12 fotos para cá ou selecione os arquivos. As imagens serão otimizadas antes do envio.</p>
+            </div>
+            <ul class="draft-photos" id="draft-photos" aria-label="Fotos do produto"></ul>
+            <div class="draft-actions">
+              <button class="secondary" id="draft-preview-open" type="button">Pré-visualizar</button>
+              <button class="primary" id="draft-save" type="submit" disabled>Salvar rascunho</button>
+            </div>
+            <p class="notice" id="draft-notice" role="status" hidden></p>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="draft-preview" id="draft-preview" aria-labelledby="draft-preview-title">
+    <form method="dialog"><button class="secondary" type="submit">Fechar</button></form>
+    <h2 id="draft-preview-title"></h2>
+    <p id="draft-preview-category"></p>
+    <p id="draft-preview-description"></p>
+    <ul id="draft-preview-photos"></ul>
+  </dialog>
+  <dialog class="draft-preview" id="management-dialog" aria-labelledby="management-dialog-title">
+    <h2 id="management-dialog-title"></h2>
+    <div id="management-editor"></div>
+  </dialog>
+</body>
+</html>

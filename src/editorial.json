@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "image": "hero-estudio-folaranmi.jpg",
+    "position": "55% 30%"
+  },
+  "segments": [
+    {
+      "id": "formandos",
+      "image": "liga-formandos.jpg",
+      "position": "50% 50%",
+      "description": "Camisetas, moletons e jaquetas college para marcar o último ano da turma."
+    },
+    {
+      "id": "esportivo",
+      "image": "liga-esportivo.jpg",
+      "position": "50% 50%",
+      "description": "Uniformes personalizados para equipes e modalidades esportivas."
+    },
+    {
+      "id": "interclasse",
+      "image": "liga-interclasse.jpg",
+      "position": "50% 50%",
+      "description": "Camisetas personalizadas para representar a turma nos jogos escolares."
+    },
+    {
+      "id": "fitness",
+      "image": "liga-fitness.jpg",
+      "position": "50% 50%",
+      "description": "Camisas e tops personalizados para academias, grupos e equipes de treino."
+    },
+    {
+      "id": "corporativo",
+      "image": "liga-corporativo.jpg",
+      "position": "50% 50%",
+      "description": "Camisetas, polos, camisas sociais e uniformes operacionais para sua empresa."
+    },
+    {
+      "id": "artes-marciais",
+      "image": "liga-artes-marciais.jpg",
+      "position": "50% 50%",
+      "description": "Rash guards, camisetas e conjuntos para equipes e academias de luta."
+    },
+    {
+      "id": "acessorios",
+      "image": "liga-acessorios.jpg",
+      "position": "50% 50%",
+      "description": "Sacochilas, ecobags e bandeiras personalizadas para equipes, turmas e eventos."
+    }
+  ]
+}
