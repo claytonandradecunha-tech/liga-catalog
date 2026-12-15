@@ -4,7 +4,7 @@ As fotografias abaixo ilustram os segmentos e o banner do catálogo. Os trabalho
 
 | Arquivo | Autor | Origem |
 | --- | --- | --- |
-| `hero-estudio-folaranmi.jpg` (Hero de produção) | Emmanuel Folaranmi | [Retrato de estúdio com moletom](https://www.pexels.com/photo/a-man-in-gray-hoodie-looking-with-a-serious-face-6719821/) |
+| `hero-estudio-folaranmi.jpg` (capa anterior) | Emmanuel Folaranmi | [Retrato de estúdio com moletom](https://www.pexels.com/photo/a-man-in-gray-hoodie-looking-with-a-serious-face-6719821/) |
 | `hero.jpg` | Monstera Production | [Stylish black man in sportswear](https://www.pexels.com/photo/stylish-black-man-in-sportswear-6311562/) |
 | `formandos.jpg` | Marek Mucha | [Man Standing in a College Varsity Jacket](https://www.pexels.com/photo/man-standing-in-a-college-varsity-jacket-14474175/) |
 | `esportivo.jpg` | Jon Champaigne | [Black and White Portrait of a Young Soccer Player](https://www.pexels.com/photo/black-and-white-portrait-of-a-young-soccer-player-31674375/) |
@@ -18,7 +18,7 @@ A [licença Pexels](https://www.pexels.com/license/) permite o uso comercial gra
 
 ## Imagens geradas para a revisão do portfólio
 
-O anexo `hero-moletom-liga.jpg` permanece arquivado localmente. A imagem da Hero de produção é o retrato de Emmanuel Folaranmi listado acima, com tratamento monocromático aplicado pelo CSS.
+A Hero de produção, `hero-moletom-liga.jpg`, é a composição fornecida e aprovada pela LIGA, com tratamento monocromático aplicado pelo CSS. O material disponível não documenta a licença ou a origem comercial da imagem-base do moletom, separadamente da composição da LIGA.
 
 As capas de produção foram criadas para a LIGA com o ImageGen integrado. Os [Termos de Uso da OpenAI](https://openai.com/policies/terms-of-use/) atribuem a saída ao usuário, na extensão permitida pela legislação aplicável. As imagens representam roupas fictícias e permanecem separadas dos registros dos trabalhos reais.
 

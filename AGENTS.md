@@ -24,7 +24,7 @@
 - Mantenha navegação global, menu mobile, pesquisa, filtro por tipo, ampliação integral de mockups e seleção compartilhada para orçamento pelo WhatsApp.
 - Use o mesmo cabeçalho e rodapé em todas as rotas. Nas páginas de segmento, apresente breadcrumb, introdução compacta e filtros gerados a partir dos tipos cadastrados. Na galeria, preserve a imagem integral e use amarelo para destacar estados ativos.
 - Cada modelo possui página estática própria com imagem ampliável, categoria, seleção e links para trabalhos do mesmo segmento. Mantenha a referência do modelo na mensagem de orçamento.
-- Use o retrato licenciado de Emmanuel Folaranmi na capa principal e aplique o tratamento monocromático somente nela. Preserve o anexo de moletom anterior apenas localmente. Preserve as cores das demais imagens editoriais e dos modelos reais.
+- Use a imagem de moletom fornecida e aprovada pela LIGA na capa principal e aplique o tratamento monocromático somente nela. Informe separadamente qualquer dúvida sobre licenciamento e obtenha autorização antes de substituir imagens, composição, tipografia ou outros elementos visuais aprovados. Preserve as cores das demais imagens editoriais e dos modelos reais.
 - Use “Catálogo” e “Favoritos” nos textos para clientes. Explique que os favoritos podem ser incluídos no pedido de orçamento.
 - Preserve os registros e os originais em `produtos/`. Use imagens provisórias licenciadas somente na hero e nas capas ou banners editoriais. Guarde os arquivos em `editorial/`, registre fonte, autoria e condições de uso e centralize os caminhos e textos em `src/editorial.json`.
 - Mantenha HTML, CSS, JavaScript e dados locais. Gere `dist/` com `./scripts/build.ps1`. Preserve as cópias recuperáveis da V1 e da V2.0 em `backups/`.
