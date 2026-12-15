@@ -1,5 +1,6 @@
 import editorial from "./editorial.json";
 import { signPhotos } from "./public-products.js";
+import { segmentArrow } from "./segment-arrow.js";
 
 const original = new Map(editorial.segments.map(item => [item.id, item]));
 const find = id => document.getElementById(id);
@@ -77,10 +78,7 @@ export function applyCatalogStructure(structure, root, segmentId) {
       const label = document.createElement("span");
       label.className = "cover-label";
       label.textContent = segment.name;
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-      label.append(arrow);
+      label.insertAdjacentHTML("beforeend", segmentArrow);
       link.replaceChildren(media, label);
       const path = segment.cover?.object_path;
       if (path) jobs.push([path, url => media.replaceChildren(imageNode(url, position(segment.cover_x, segment.cover_y), "cover-photo"))]);

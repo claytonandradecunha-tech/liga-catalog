@@ -1,0 +1,1 @@
+export const segmentArrow = '<span class="segment-arrow" aria-hidden="true"><svg viewBox="0 0 13 18" focusable="false" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter"><path d="M2 13 11 4M4.5 4H11v6.5"/></svg></span>';

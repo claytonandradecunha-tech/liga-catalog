@@ -1,5 +1,6 @@
 import { existsSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { segmentArrow } from "../src/segment-arrow.js";
 
 const read = file => readFileSync(file, "utf8");
 const editorial = JSON.parse(read("src/editorial.json"));
@@ -75,7 +76,7 @@ for (const product of products) {
 const covers = editorial.segments.map(({ id, image, position }) =>
   '<a class="line-cover' + (id === "acessorios" ? " line-wide" : "") + '" href="segmentos/' + id + '/index.html">' +
   '<div class="cover-media">' + photo(image, "", "cover-photo", position) + '</div>' +
-  '<span class="cover-label">' + escape(names.get(id)) + '<span aria-hidden="true">↗</span></span></a>'
+  '<span class="cover-label">' + escape(names.get(id)) + segmentArrow + '</span></a>'
 ).join("\n");
 const homeContent = fill(home, { covers, "hero-image": photo(editorial.hero.image, "", "hero-photo", editorial.hero.position, true) });
 writeFileSync("dist/index.html", fullPage("", null, homeContent));
