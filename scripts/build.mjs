@@ -12,6 +12,15 @@ if (existsSync("dist/assets/modelos") ||
 const taxonomy = JSON.parse(readFileSync("src/taxonomy.json", "utf8"));
 mkdirSync("dist/assets", { recursive: true });
 
+if (process.env.NETLIFY === "true") {
+  const origins = [...new Set([process.env.URL, process.env.DEPLOY_URL, process.env.DEPLOY_PRIME_URL]
+    .filter(Boolean).map(url => new URL(url).origin))];
+  if (!origins.length) throw new Error("A Netlify não forneceu a URL do deploy.");
+  const scripts = ["catalog-data.js", "catalog.js", "admin/admin.js"];
+  const sources = origins.flatMap(origin => scripts.map(script => origin + "/" + script));
+  writeFileSync("dist/_headers", "/*\n  Content-Security-Policy: script-src " + sources.join(" ") + "\n");
+}
+
 copyFileSync("src/styles.css", "dist/styles.css");
 await build({ entryPoints: ["src/catalog.js"], bundle: true, minify: true, format: "esm", outfile: "dist/catalog.js" });
 for (const [folder, files] of Object.entries({
